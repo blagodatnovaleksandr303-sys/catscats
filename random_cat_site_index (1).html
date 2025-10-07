@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сайт с котиками 🐱</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: linear-gradient(to bottom, #071020, #0b1530); color: #e6eef8; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    h1 { font-size: 2em; margin-bottom: 10px; }
+    p { margin: 5px 0; }
+    img { border-radius: 12px; max-width: 90%; height: auto; margin: 20px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+    button { padding: 10px 20px; font-size: 1em; border-radius: 8px; border: none; cursor: pointer; background-color: #ffb86b; color: #0b1220; font-weight: bold; transition: transform 0.2s; }
+    button:hover { transform: scale(1.05); }
+    footer { margin-top: 20px; font-size: 0.9em; color: #9fb1d9; }
+    footer a { color: #ffb86b; text-decoration: none; font-weight: bold; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Привет! 🐱</h1>
+  <p>Нажми на кнопку, чтобы увидеть случайного котика:</p>
+  <button id="newCatBtn">Показать котика</button>
+  <img id="catImage" src="https://placekitten.com/400/300" alt="Случайный котик">
+  <footer>Создатель сайта: <a href="https://t.me/qqveins11" target="_blank">@qqveins11</a></footer>
+
+  <script>
+    const catImage = document.getElementById('catImage');
+    const newCatBtn = document.getElementById('newCatBtn');
+
+    function getRandomCat() {
+      // Генерируем случайный размер картинки, чтобы менять изображение
+      const width = 400 + Math.floor(Math.random() * 200);
+      const height = 300 + Math.floor(Math.random() * 200);
+      catImage.src = `https://placekitten.com/${width}/${height}`;
+    }
+
+    newCatBtn.addEventListener('click', getRandomCat);
+  </script>
+</body>
+</html>
