@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Случайный котик 🐱</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #fdfbfb, #ebedee);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    h1 { color: #444; }
+    img {
+      max-width: 90%;
+      border-radius: 16px;
+      margin: 20px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    button {
+      background-color: #ffb6b9;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover { background-color: #fa9ea1; }
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+    footer a {
+      color: #e57373;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Случайный котик 😺</h1>
+  <img id="catImage" src="https://placekitten.com/400/300" alt="Котик">
+  <button onclick="getRandomCat()">Сюрприз мне!</button>
+
+  <footer>
+    Создатель сайта: <a href="https://t.me/qqveins11" target="_blank">@qqveins11</a>
+  </footer>
+
+  <script>
+    function getRandomCat() {
+      const width = Math.floor(Math.random() * 200) + 300;
+      const height = Math.floor(Math.random() * 200) + 300;
+      document.getElementById('catImage').src = `https://placekitten.com/${width}/${height}`;
+    }
+  </script>
+</body>
+</html>
